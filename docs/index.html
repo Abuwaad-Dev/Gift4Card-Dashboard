@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift4Card Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px;background:#111;border-bottom:1px solid #aa842e}
+.brand{font-size:25px;font-weight:bold;color:#d9b45b}
+.brand span{color:white}
+main{max-width:1000px;margin:auto;padding:18px}
+.panel{background:#141414;border:1px solid #292929;border-radius:13px;padding:17px;margin-bottom:15px}
+h1{font-size:22px;margin:0 0 10px}
+.muted{color:#999;font-size:13px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+input,select,button{padding:12px;border-radius:8px;border:1px solid #444;background:#202020;color:white;font-size:14px}
+input{flex:1;min-width:170px}
+button{background:#b18b3b;color:#111;font-weight:bold;border:0;cursor:pointer}
+button:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center}
+.stat strong{display:block;color:#e4bd63;font-size:22px;margin-top:8px}
+.results{margin-top:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5px;border-bottom:1px solid #292929}
+.name{font-weight:bold}
+.category{font-size:12px;color:#999;margin-top:6px}
+.price{color:#e5bd5b;white-space:nowrap;direction:ltr}
+.unavailable{color:#ff6868;font-size:12px;margin-top:5px}
+.empty{text-align:center;color:#aaa;padding:35px}
+#message{color:#d8b45d;margin-top:10px;font-size:13px}
+@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.item{align-items:flex-start}.controls>*{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GIFT<span>4</span>CARD</div>
+  <div class="muted">كتالوج الأقسام والمنتجات والأسعار</div>
+</header>
+<main>
+  <section class="panel">
+    <h1>كتالوج Gift4Card</h1>
+    <div class="muted">يتم تحديث البيانات تلقائياً من خوادم GitHub.</div>
+    <div id="updated" class="muted">جارٍ تحميل آخر تحديث...</div>
+    <div class="controls">
+      <button id="refresh">↻ تحديث العرض</button>
+      <button id="json">تصدير JSON</button>
+      <button id="txt">تصدير TXT</button>
+    </div>
+    <div id="message"></div>
+  </section>
+
+  <section class="stats">
+    <div class="panel stat">عدد المنتجات<strong id="count">0</strong></div>
+    <div class="panel stat">متوفر<strong id="available">0</strong></div>
+    <div class="panel stat">غير متوفر<strong id="unavailable">0</strong></div>
+  </section>
+
+  <section class="panel">
+    <div class="controls">
+      <input id="search" placeholder="ابحث عن منتج أو قسم...">
+      <select id="filter">
+        <option value="all">كل المنتجات</option>
+        <option value="available">المتوفر فقط</option>
+        <option value="unavailable">غير المتوفر فقط</option>
+      </select>
+    </div>
+    <div id="results" class="results">
+      <div class="empty">جارٍ تحميل الكتالوج...</div>
+    </div>
+  </section>
+</main>
+
+<script>
+let products=[];
+let catalog={};
+
+const $=id=>document.getElementById(id);
+
+function render(){
+  const q=$("search").value.trim().toLowerCase();
+  const filter=$("filter").value;
+
+  const filtered=products.filter(p=>{
+    const text=(p.name+" "+p.category).toLowerCase();
+    return (!q||text.includes(q)) &&
+      (filter==="all" ||
+       (filter==="available"&&p.available) ||
+       (filter==="unavailable"&&!p.available));
+  });
+
+  $("results").innerHTML=filtered.length?filtered.map(p=>`
+    <div class="item">
+      <div>
+        <div class="name">${escapeHtml(p.name)}</div>
+        <div class="category">${escapeHtml(p.category)}</div>
+      </div>
+      <div>
+        <div class="price">Price: ${escapeHtml(p.price)}</div>
+        ${p.available?"":'<div class="unavailable">غير متوفر</div>'}
+      </div>
+    </div>
+  `).join(""):'<div class="empty">لا توجد نتائج مطابقة.</div>';
+
+  $("count").textContent=products.length;
+  $("available").textContent=products.filter(p=>p.available).length;
+  $("unavailable").textContent=products.filter(p=>!p.available).length;
+}
+
+function escapeHtml(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+async function loadCatalog(){
+  $("message").textContent="جارٍ جلب آخر نسخة...";
+  $("refresh").disabled=true;
+  try{
+    const response=await fetch("./catalog.json?t="+Date.now());
+    if(!response.ok)throw new Error("لم يتم العثور على ملف الكتالوج");
+    catalog=await response.json();
+    products=Array.isArray(catalog.products)?catalog.products:[];
+    $("updated").textContent="آخر تحديث: "+new Date(catalog.updated_at).toLocaleString("ar");
+    $("message").textContent="تم تحميل "+products.length+" منتج بنجاح";
+    render();
+  }catch(e){
+    $("message").textContent=e.message;
+    $("results").innerHTML='<div class="empty">لم يتم نشر أول نسخة من الكتالوج بعد.</div>';
+  }finally{
+    $("refresh").disabled=false;
+  }
+}
+
+function download(name,type,content){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;a.click();
+  URL.revokeObjectURL(url);
+}
+
+$("refresh").addEventListener("click",loadCatalog);
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
+
+$("json").addEventListener("click",()=>{
+  if(!products.length)return;
+  download("gift4card.json","application/json",JSON.stringify(catalog,null,2));
+});
+
+$("txt").addEventListener("click",()=>{
+  if(!products.length)return;
+  let lines=["GIFT4CARD CATALOG"];
+  let last="";
+  for(const p of products){
+    if(p.category!==last){
+      last=p.category;
+      lines.push("", "=== "+last+" ===");
+    }
+    lines.push(p.name+" | Price: "+p.price+(p.available?"":" | غير متوفر"));
+  }
+  download("gift4card.txt","text/plain;charset=utf-8","\uFEFF"+lines.join("\n"));
+});
+
+loadCatalog();
+</script>
+</body>
+</html>
