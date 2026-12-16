@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Gift4Card Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">GIFT<span>4</span>CARD</div>
+      <div class="subtitle">لوحة فحص الأقسام والمنتجات</div>
+    </div>
+    <div class="status-pill" id="connectionStatus">جاهز</div>
+  </header>
+
+  <main class="container">
+    <section class="hero panel">
+      <div>
+        <div class="eyebrow">CATALOG SCANNER</div>
+        <h1>كتالوج Gift4Card</h1>
+        <p>اسحب الأقسام والمنتجات والأسعار مباشرة من API واعرض النتائج لحظياً.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="scanButton" class="primary-btn">▶ بدء الفحص</button>
+        <button id="resetButton" class="reset-btn">↻ مسح النتائج</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat panel"><span>نسبة التقدم</span><strong id="percent">0%</strong></div>
+      <div class="stat panel"><span>الأقسام المفحوصة</span><strong id="categoryCount">0 / 0</strong></div>
+      <div class="stat panel"><span>عدد المنتجات</span><strong id="productCount">0</strong></div>
+      <div class="stat panel"><span>غير متوفر</span><strong id="unavailableCount">0</strong></div>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="progress-label"><span id="progressMessage">بانتظار بدء الفحص</span><b id="progressPercent">0%</b></div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <div class="current-category" id="currentCategory">لم يبدأ الفحص بعد</div>
+    </section>
+
+    <section class="panel toolbar">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="ابحث عن منتج أو قسم...">
+      </div>
+      <select id="availabilityFilter" aria-label="فلترة التوفر">
+        <option value="all">كل المنتجات</option>
+        <option value="available">المتوفر فقط</option>
+        <option value="unavailable">غير المتوفر فقط</option>
+      </select>
+      <button id="txtButton" class="secondary-btn">تصدير TXT</button>
+      <button id="jsonButton" class="secondary-btn">تصدير JSON</button>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="section-heading">
+        <h2>النتائج</h2>
+        <span id="shownCount">0 نتيجة</span>
+      </div>
+      <div id="results" class="results">
+        <div class="empty-state">اضغط «بدء الفحص» لجلب الكتالوج.</div>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <script>
+    const products = [];
+    let source = null;
+    let isRunning = false;
+
+    const $ = (id) => document.getElementById(id);
+    const scanButton = $("scanButton");
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      }[ch]));
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function setProgress(percent, message) {
+      const safe = Math.max(0, Math.min(100, Number(percent) || 0));
+      $("percent").textContent = safe + "%";
+      $("progressPercent").textContent = safe + "%";
+      $("progressBar").style.width = safe + "%";
+      if (message) $("progressMessage").textContent = message;
+    }
+
+    function render() {
+      const query = $("searchInput").value.trim().toLocaleLowerCase();
+      const filter = $("availabilityFilter").value;
+      const filtered = products.filter(p => {
+        const matchesText = !query ||
+          String(p.name).toLocaleLowerCase().includes(query) ||
+          String(p.category).toLocaleLowerCase().includes(query);
+        const matchesAvailability = filter === "all" ||
+          (filter === "available" && p.available) ||
+          (filter === "unavailable" && !p.available);
+        return matchesText && matchesAvailability;
+      });
+
+      $("shownCount").textContent = filtered.length + " نتيجة";
+      $("productCount").textContent = products.length;
+      $("unavailableCount").textContent = products.filter(p => !p.available).length;
+
+      if (!filtered.length) {
+        $("results").innerHTML = '<div class="empty-state">لا توجد نتائج مطابقة.</div>';
+        return;
+      }
+
+      $("results").innerHTML = filtered.map(p => `
+        <article class="product-row">
+          <div class="product-info">
+            <div class="product-name">${escapeHtml(p.name)}</div>
+            <div class="product-category">${escapeHtml(p.category)}</div>
+          </div>
+          <div class="product-meta">
+            <div class="price"><span>Price:</span> ${escapeHtml(p.price)}</div>
+            ${p.available ? "" : '<div class="unavailable" dir="rtl">غير متوفر</div>'}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function closeEvents() {
+      if (source) {
+        source.close();
+        source = null;
+      }
+    }
+
+    function connectEvents() {
+      closeEvents();
+      source = new EventSource("/api/events");
+
+      source.addEventListener("started", e => {
+        const data = JSON.parse(e.data);
+        $("categoryCount").textContent = "0 / " + data.total;
+        $("connectionStatus").textContent = "جاري الفحص";
+      });
+
+      source.addEventListener("category", e => {
+        const data = JSON.parse(e.data);
+        $("currentCategory").textContent = "القسم الحالي: " + data.name;
+        $("progressMessage").textContent = "جاري فحص الأقسام...";
+      });
+
+      source.addEventListener("product", e => {
+        products.push(JSON.parse(e.data));
+        render();
+      });
+
+      source.addEventListener("progress", e => {
+        const data = JSON.parse(e.data);
+        $("categoryCount").textContent = data.completed + " / " + data.total;
+        setProgress(data.percent, "تم فحص " + data.completed + " من " + data.total + " أقسام");
+      });
+
+      source.addEventListener("warning", e => {
+        const data = JSON.parse(e.data);
+        showToast("تعذر فحص " + data.category + ": " + data.message);
+      });
+
+      source.addEventListener("done", e => {
+        const data = JSON.parse(e.data);
+        setProgress(100, "اكتمل الفحص بنجاح");
+        $("connectionStatus").textContent = "اكتمل";
+        $("currentCategory").textContent = "إجمالي المنتجات: " + data.products;
+        isRunning = false;
+        scanButton.disabled = false;
+        scanButton.textContent = "↻ إعادة الفحص";
+        closeEvents();
+        render();
+      });
+
+      source.addEventListener("error", e => {
+        if (e.data) {
+          try {
+            const data = JSON.parse(e.data);
+            showToast(data.message || "حدث خطأ أثناء الفحص");
+          } catch (_) {}
+        }
+        $("connectionStatus").textContent = "حدث خطأ";
+        isRunning = false;
+        scanButton.disabled = false;
+        scanButton.textContent = "إعادة المحاولة";
+      });
+
+      source.addEventListener("close", () => closeEvents());
+      source.onerror = () => {
+        if (isRunning) $("connectionStatus").textContent = "إعادة الاتصال...";
+      };
+    }
+
+    scanButton.addEventListener("click", async () => {
+      if (isRunning) return;
+      scanButton.disabled = true;
+      scanButton.textContent = "جاري البدء...";
+      isRunning = true;
+      products.length = 0;
+      render();
+      $("categoryCount").textContent = "0 / 0";
+      $("currentCategory").textContent = "يتم الاتصال بالخادم...";
+      $("connectionStatus").textContent = "جاري الاتصال";
+      setProgress(0, "بدء الفحص...");
+      try {
+        const response = await fetch("/api/scan", {method: "POST"});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "تعذر بدء الفحص");
+        scanButton.textContent = "الفحص جارٍ...";
+        connectEvents();
+      } catch (error) {
+        isRunning = false;
+        scanButton.disabled = false;
+        scanButton.textContent = "إعادة المحاولة";
+        $("connectionStatus").textContent = "غير متصل";
+        showToast(error.message);
+      }
+    });
+
+
+    async function resetDashboard() {
+      const button = $("resetButton");
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/reset", {method: "POST"});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "تعذر مسح النتائج");
+        closeEvents();
+        products.length = 0;
+        isRunning = false;
+        scanButton.disabled = false;
+        scanButton.textContent = "▶ بدء الفحص";
+        $("connectionStatus").textContent = "جاهز";
+        $("categoryCount").textContent = "0 / 0";
+        $("currentCategory").textContent = "لم يبدأ الفحص بعد";
+        $("searchInput").value = "";
+        $("availabilityFilter").value = "all";
+        setProgress(0, "تم مسح النتائج — جاهز لفحص جديد");
+        render();
+        showToast("تم مسح النتائج بنجاح");
+      } catch (error) {
+        showToast(error.message);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function restoreDashboard() {
+      try {
+        const [statusResponse, productsResponse] = await Promise.all([
+          fetch("/api/status"), fetch("/api/products")
+        ]);
+        if (!statusResponse.ok || !productsResponse.ok) return;
+        const status = await statusResponse.json();
+        const savedProducts = await productsResponse.json();
+        products.splice(0, products.length, ...savedProducts);
+        render();
+        $("categoryCount").textContent = status.completed + " / " + status.total;
+        setProgress(status.progress, status.running ? "الفحص مستمر في الخلفية..." : (status.done ? "اكتمل الفحص" : "بانتظار بدء الفحص"));
+        if (status.running) {
+          isRunning = true;
+          scanButton.disabled = true;
+          scanButton.textContent = "الفحص جارٍ بالخلفية...";
+          $("connectionStatus").textContent = "جاري الفحص";
+          connectEvents();
+        } else if (status.done) {
+          $("connectionStatus").textContent = status.error ? "حدث خطأ" : "اكتمل";
+          scanButton.textContent = status.error ? "إعادة المحاولة" : "↻ إعادة الفحص";
+          $("currentCategory").textContent = "إجمالي المنتجات: " + status.product_count;
+        }
+      } catch (_) { /* سيبقى العرض جاهزاً إذا تعذر الاتصال مؤقتاً. */ }
+    }
+
+    $("resetButton").addEventListener("click", resetDashboard);
+    window.addEventListener("pageshow", restoreDashboard);
+
+    $("searchInput").addEventListener("input", render);
+    $("availabilityFilter").addEventListener("change", render);
+    $("txtButton").addEventListener("click", () => {
+      if (!products.length) return showToast("لا توجد بيانات لتصديرها");
+      location.href = "/api/export/txt";
+    });
+    $("jsonButton").addEventListener("click", () => {
+      if (!products.length) return showToast("لا توجد بيانات لتصديرها");
+      location.href = "/api/export/json";
+    });
+  </script>
+</body>
+</html>
