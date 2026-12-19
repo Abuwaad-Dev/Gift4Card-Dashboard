@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T05:33:06.873193+00:00",
+  "updated_at": "2026-12-19T12:38:17.211543+00:00",
   "count": 1013,
   "products": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "name": "300 +  25 شدة بوبجي عبر الايدي",
-      "price": "4.4778",
+      "price": "4.488",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -36,7 +36,7 @@
     },
     {
       "name": "600 + 60 شدة بوبجي عبر الايدي",
-      "price": "8.9556",
+      "price": "8.976",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -52,7 +52,7 @@
     },
     {
       "name": "3000 + 850 شدة بوبجي عبر الايدي تلقائي",
-      "price": "44.37",
+      "price": "44.625",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -60,7 +60,7 @@
     },
     {
       "name": "6000 + 2100 شدة بوبجي عبر الايدي تلقائي",
-      "price": "90.78",
+      "price": "90.27",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -84,7 +84,7 @@
     },
     {
       "name": "6000 + 2100 شدة بوبجي عبر الايدي يدوي",
-      "price": "87.21",
+      "price": "86.7",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -509,8 +509,8 @@
     {
       "name": "8100 شدة بوبجي موبايل ـ كود",
       "price": "93.275",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
@@ -557,8 +557,8 @@
     {
       "name": "8100 شدة بوبجي موبايل كود اقل كمية 5",
       "price": "91.9938",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
@@ -1124,7 +1124,7 @@
     },
     {
       "name": "iTunes 50 TL",
-      "price": "0.994383",
+      "price": "0.990498",
       "available": false,
       "availability": "Not Available",
       "category": "قسم بطاقات المتاجر",
@@ -1132,7 +1132,7 @@
     },
     {
       "name": "iTunes 100 TL",
-      "price": "1.98878",
+      "price": "1.98099",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -1140,7 +1140,7 @@
     },
     {
       "name": "iTunes 250 TL",
-      "price": "4.97193",
+      "price": "4.95247",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -1148,7 +1148,7 @@
     },
     {
       "name": "iTunes 500 TL",
-      "price": "9.94386",
+      "price": "9.90494",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -1156,7 +1156,7 @@
     },
     {
       "name": "iTunes 1000 TL",
-      "price": "19.8877",
+      "price": "19.8099",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2396,7 +2396,7 @@
     },
     {
       "name": "Razer Gold  5 TL",
-      "price": "0.0955915",
+      "price": "0.0952225",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2404,7 +2404,7 @@
     },
     {
       "name": "Razer Gold  10 TL",
-      "price": "0.191183",
+      "price": "0.190435",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2412,7 +2412,7 @@
     },
     {
       "name": "Razer Gold  15 TL",
-      "price": "0.286774",
+      "price": "0.285657",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2420,7 +2420,7 @@
     },
     {
       "name": "Razer Gold  25 TL",
-      "price": "0.477968",
+      "price": "0.476092",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2428,7 +2428,7 @@
     },
     {
       "name": "Razer Gold  50 TL",
-      "price": "0.955925",
+      "price": "0.952184",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2436,7 +2436,7 @@
     },
     {
       "name": "Razer Gold  100 TL",
-      "price": "1.91186",
+      "price": "1.90438",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2444,7 +2444,7 @@
     },
     {
       "name": "Razer Gold  250 TL",
-      "price": "4.77964",
+      "price": "4.76093",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2452,7 +2452,7 @@
     },
     {
       "name": "Razer Gold  500 TL",
-      "price": "9.55928",
+      "price": "9.52187",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2460,7 +2460,7 @@
     },
     {
       "name": "Razer Gold  1000 TL",
-      "price": "19.1186",
+      "price": "19.0437",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2468,7 +2468,7 @@
     },
     {
       "name": "Google Play  25 TL",
-      "price": "0.490821",
+      "price": "0.488905",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2476,7 +2476,7 @@
     },
     {
       "name": "Google Play  50 TL",
-      "price": "0.981653",
+      "price": "0.977809",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2484,7 +2484,7 @@
     },
     {
       "name": "Google Play  100 TL",
-      "price": "1.96331",
+      "price": "1.95562",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2492,7 +2492,7 @@
     },
     {
       "name": "Google Play  250 TL",
-      "price": "4.90825",
+      "price": "4.88905",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2500,7 +2500,7 @@
     },
     {
       "name": "Google Play  500 TL",
-      "price": "9.81651",
+      "price": "9.77809",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
@@ -2508,7 +2508,7 @@
     },
     {
       "name": "Google Play  1000 TL",
-      "price": "19.633",
+      "price": "19.5562",
       "available": true,
       "availability": "Available",
       "category": "قسم بطاقات المتاجر",
