@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:08:36.145129+00:00",
+  "updated_at": "2026-12-23T23:20:48.742738+00:00",
   "count": 1013,
   "products": [
     {
@@ -2580,7 +2580,7 @@
     },
     {
       "name": "رصيد وحدات MTN مسبق الدفع",
-      "price": "0.00740278",
+      "price": "0.00750704",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2588,7 +2588,7 @@
     },
     {
       "name": "رصيد فواتير MTN لاحق الدفع",
-      "price": "0.00711806",
+      "price": "0.00721831",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2596,7 +2596,7 @@
     },
     {
       "name": "كاش MTN مفرق",
-      "price": "0.00711806",
+      "price": "0.00721831",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2604,7 +2604,7 @@
     },
     {
       "name": "مسبق الدفع  SYRIATEL - A",
-      "price": "0.0074375",
+      "price": "0.00754225",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2612,7 +2612,7 @@
     },
     {
       "name": "لاحق الدفع  SYRIATEL - A",
-      "price": "0.00708333",
+      "price": "0.0071831",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2620,7 +2620,7 @@
     },
     {
       "name": "كاش SYRIATEL - A",
-      "price": "0.00708333",
+      "price": "0.0071831",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2628,7 +2628,7 @@
     },
     {
       "name": "مسبق الدفع  SYRIATEL - B",
-      "price": "0.00736667",
+      "price": "0.00747042",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2636,7 +2636,7 @@
     },
     {
       "name": "لاحق الدفع  SYRIATEL - B",
-      "price": "0.00708333",
+      "price": "0.0071831",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
@@ -2644,7 +2644,7 @@
     },
     {
       "name": "كاش SYRIATEL - B",
-      "price": "0.00708333",
+      "price": "0.0071831",
       "available": true,
       "availability": "Available",
       "category": "قسم الرصيد و الاتصالات",
