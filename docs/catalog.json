@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T06:29:52.001999+00:00",
+  "updated_at": "2026-12-24T19:02:32.855821+00:00",
   "count": 1013,
   "products": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "name": "60 شدة بوبجي عبر الايدي",
-      "price": "0.8976",
+      "price": "0.89556",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -28,7 +28,7 @@
     },
     {
       "name": "300 +  25 شدة بوبجي عبر الايدي",
-      "price": "4.5135",
+      "price": "4.488",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -36,7 +36,7 @@
     },
     {
       "name": "600 + 60 شدة بوبجي عبر الايدي",
-      "price": "9.027",
+      "price": "8.976",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -44,7 +44,7 @@
     },
     {
       "name": "1500 + 300 شدة بوبجي عبر الايدي",
-      "price": "22.44",
+      "price": "22.3125",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -52,7 +52,7 @@
     },
     {
       "name": "3000 + 850 شدة بوبجي عبر الايدي تلقائي",
-      "price": "44.625",
+      "price": "44.37",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -60,7 +60,7 @@
     },
     {
       "name": "6000 + 2100 شدة بوبجي عبر الايدي تلقائي",
-      "price": "90.78",
+      "price": "90.27",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -84,7 +84,7 @@
     },
     {
       "name": "6000 + 2100 شدة بوبجي عبر الايدي يدوي",
-      "price": "85.68",
+      "price": "86.19",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -92,7 +92,7 @@
     },
     {
       "name": "بوبجي موبايل برايم ( 1 شهر )",
-      "price": "0.892816",
+      "price": "0.892508",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -100,7 +100,7 @@
     },
     {
       "name": "بوبجي موبايل برايم ( 3 شهر )",
-      "price": "2.62162",
+      "price": "2.62074",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -108,7 +108,7 @@
     },
     {
       "name": "بوبجي موبايل برايم ( 6 شهر )",
-      "price": "5.30006",
+      "price": "5.33885",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -116,7 +116,7 @@
     },
     {
       "name": "بوبجي موبايل برايم ( 12 شهر )",
-      "price": "10.592",
+      "price": "10.6777",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -124,7 +124,7 @@
     },
     {
       "name": "بوبجي موبايل برايم بلاس ( 1 شهر )",
-      "price": "8.92",
+      "price": "8.90078",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -140,7 +140,7 @@
     },
     {
       "name": "بوبجي موبايل برايم بلاس ( 6 شهر )",
-      "price": "52.9681",
+      "price": "53.3966",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -148,7 +148,7 @@
     },
     {
       "name": "بوبجي موبايل برايم بلاس ( 12 شهر )",
-      "price": "105.936",
+      "price": "106.793",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -156,7 +156,7 @@
     },
     {
       "name": "عضوية النخبة من المستوى( 1 إلى 50 )",
-      "price": "5.21889",
+      "price": "5.25771",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -164,7 +164,7 @@
     },
     {
       "name": "عضوية النخبة من المستوى( 1 إلى 100 )",
-      "price": "10.4378",
+      "price": "10.5154",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -172,7 +172,7 @@
     },
     {
       "name": "عضوية النخبة بلاس من المستوى( 1 إلى 100 )",
-      "price": "26.1026",
+      "price": "26.2967",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -180,7 +180,7 @@
     },
     {
       "name": "حزمة الشراء الأول",
-      "price": "0.892816",
+      "price": "0.892508",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -188,7 +188,7 @@
     },
     {
       "name": "حزمة شعارات أسطورية",
-      "price": "4.45594",
+      "price": "4.44634",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -196,7 +196,7 @@
     },
     {
       "name": "حزمة مواد الأسلحة النارية القابلة للتطوير",
-      "price": "2.67844",
+      "price": "2.66943",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -204,7 +204,7 @@
     },
     {
       "name": "عرض الأسبوع - الباقة 1",
-      "price": "0.87658",
+      "price": "0.876283",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -212,7 +212,7 @@
     },
     {
       "name": "عرض الأسبوع - الباقة 2",
-      "price": "2.6135",
+      "price": "2.62886",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -220,7 +220,7 @@
     },
     {
       "name": "حزمة قيمة شعارات الأساطير الأسبوعية",
-      "price": "2.63786",
+      "price": "2.62886",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -741,48 +741,48 @@
     {
       "name": "FreeFire EU 25 Diamonds",
       "price": "20.0505",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "313"
     },
     {
       "name": "FreeFire EU 100 Diamonds",
       "price": "33.4176",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "313"
     },
     {
       "name": "FreeFire EU 310 Diamonds",
-      "price": "6.44674",
-      "available": true,
-      "availability": "Available",
+      "price": "6.34342",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "313"
     },
     {
       "name": "FreeFire EU 520 Diamonds",
       "price": "10.332",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "313"
     },
     {
       "name": "FreeFire EU 1060 Diamonds",
       "price": "17.6505",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "313"
     },
     {
       "name": "FreeFire EU 2180 Diamonds",
       "price": "25.83",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "313"
     },
