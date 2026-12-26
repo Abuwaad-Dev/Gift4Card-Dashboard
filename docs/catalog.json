@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T06:20:56.873905+00:00",
+  "updated_at": "2026-12-26T13:32:03.090507+00:00",
   "count": 1013,
   "products": [
     {
@@ -44,7 +44,7 @@
     },
     {
       "name": "1500 + 300 شدة بوبجي عبر الايدي",
-      "price": "22.3125",
+      "price": "22.185",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -76,7 +76,7 @@
     },
     {
       "name": "3000 +850 شدة بوبجي عبر الايدي يدوي",
-      "price": "43.86",
+      "price": "43.35",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -84,7 +84,7 @@
     },
     {
       "name": "6000 + 2100 شدة بوبجي عبر الايدي يدوي",
-      "price": "86.7",
+      "price": "86.445",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -501,16 +501,16 @@
     {
       "name": "3850 شدة بوبجي موبايل ـ كود",
       "price": "45.8687",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
     {
       "name": "8100 شدة بوبجي موبايل ـ كود",
       "price": "93.275",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
@@ -549,16 +549,16 @@
     {
       "name": "3850 شدة بوبجي موبايل كود اقل كمية 10",
       "price": "45.8175",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
     {
       "name": "8100 شدة بوبجي موبايل كود اقل كمية 5",
       "price": "91.9938",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
@@ -597,8 +597,8 @@
     {
       "name": "Freefire code 531",
       "price": "5.0225",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "284"
     },
