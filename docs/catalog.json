@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T18:55:55.700159+00:00",
+  "updated_at": "2026-12-26T06:20:56.873905+00:00",
   "count": 1013,
   "products": [
     {
@@ -501,16 +501,16 @@
     {
       "name": "3850 شدة بوبجي موبايل ـ كود",
       "price": "45.8687",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
     {
       "name": "8100 شدة بوبجي موبايل ـ كود",
       "price": "93.275",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
@@ -549,16 +549,16 @@
     {
       "name": "3850 شدة بوبجي موبايل كود اقل كمية 10",
       "price": "45.8175",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
     {
       "name": "8100 شدة بوبجي موبايل كود اقل كمية 5",
       "price": "91.9938",
-      "available": true,
-      "availability": "Available",
+      "available": false,
+      "availability": "Not Available",
       "category": "قسم شحن الالعاب",
       "category_id": "73"
     },
