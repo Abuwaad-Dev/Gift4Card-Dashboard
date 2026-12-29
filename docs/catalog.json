@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T22:49:18.574819+00:00",
+  "updated_at": "2026-12-29T07:30:44.136540+00:00",
   "count": 1013,
   "products": [
     {
@@ -2317,24 +2317,24 @@
     {
       "name": "¥ 3000 PSN JAP",
       "price": "24.6",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "39"
     },
     {
       "name": "¥ 5000 PSN JAP",
       "price": "41",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "39"
     },
     {
       "name": "¥ 10000 PSN JAP",
       "price": "81.4875",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "39"
     },
