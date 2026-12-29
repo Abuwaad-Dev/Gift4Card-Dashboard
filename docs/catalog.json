@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T07:30:44.136540+00:00",
-  "count": 1013,
+  "updated_at": "2026-12-29T20:16:03.040489+00:00",
+  "count": 1014,
   "products": [
     {
       "name": "شراء موقع كامل باسمك A2Z Dev",
@@ -628,7 +628,7 @@
     },
     {
       "name": "Whiteout Survival 299 Star",
-      "price": "3.3312",
+      "price": "3.34191",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -636,7 +636,7 @@
     },
     {
       "name": "Whiteout Survival 499 Star",
-      "price": "5.55827",
+      "price": "5.56908",
       "available": true,
       "availability": "Available",
       "category": "قسم شحن الالعاب",
@@ -1685,32 +1685,32 @@
     {
       "name": "iTunes KSA 50 SAR",
       "price": "13.2563",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "55"
     },
     {
       "name": "iTunes KSA 100 SAR",
       "price": "26.5168",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "55"
     },
     {
       "name": "iTunes KSA 200 SAR",
       "price": "53.0263",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "55"
     },
     {
       "name": "iTunes KSA 400 SAR",
       "price": "106.054",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "55"
     },
@@ -2005,96 +2005,96 @@
     {
       "name": "$ 10 PSN LEB",
       "price": "9.17375",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "25"
     },
     {
       "name": "$ 20 PSN LEB",
       "price": "18.3475",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "25"
     },
     {
       "name": "$ 50 PSN LEB",
       "price": "45.8687",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "25"
     },
     {
       "name": "$ 100 PSN LEB",
       "price": "91.7375",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "25"
     },
     {
       "name": "$ 10 PSN BAH",
       "price": "9.3275",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "26"
     },
     {
       "name": "$ 20 PSN BAH",
       "price": "18.655",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "26"
     },
     {
       "name": "$ 50 PSN BAH",
       "price": "46.6375",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "26"
     },
     {
       "name": "$ 100 PSN BAH",
       "price": "93.275",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "26"
     },
     {
       "name": "$ 10 PSN KWT",
       "price": "9.635",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "27"
     },
     {
       "name": "$ 20 PSN KWT",
       "price": "19.27",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "27"
     },
     {
       "name": "$ 50 PSN KWT",
       "price": "48.175",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "27"
     },
     {
       "name": "$ 100 PSN KWT",
       "price": "96.35",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "27"
     },
@@ -2133,64 +2133,64 @@
     {
       "name": "$ 10 PSN OMN",
       "price": "9.635",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "29"
     },
     {
       "name": "$ 20 PSN OMN",
       "price": "19.27",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "29"
     },
     {
       "name": "$ 50 PSN OMN",
       "price": "48.175",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "29"
     },
     {
       "name": "$ 100 PSN OMN",
       "price": "96.35",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "29"
     },
     {
       "name": "$ 10 PSN QAT",
       "price": "9.635",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "30"
     },
     {
       "name": "$ 20 PSN QAT",
       "price": "19.27",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "30"
     },
     {
       "name": "$ 50 PSN QAT",
       "price": "48.175",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "30"
     },
     {
       "name": "$ 100 PSN QAT",
       "price": "96.35",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "30"
     },
@@ -2541,8 +2541,8 @@
     {
       "name": "Google Play 100 SAR",
       "price": "26.5168",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم بطاقات المتاجر",
       "category_id": "303"
     },
@@ -6955,6 +6955,14 @@
       "category_id": "340"
     },
     {
+      "name": "Kling Standard مع 660-1000 كريدت 1 شهر",
+      "price": "8.7125",
+      "available": true,
+      "availability": "Available",
+      "category": "اشتراكات الذكاء الصناعي",
+      "category_id": "340"
+    },
+    {
       "name": "دولينغو سوبر تفعيل لمدة 1 سنة",
       "price": "3.075",
       "available": false,
@@ -7003,18 +7011,18 @@
       "category_id": "100"
     },
     {
-      "name": "تفعيل Windows 11/10 Pro OEM",
-      "price": "1.64",
-      "available": false,
-      "availability": "Not Available",
+      "name": "Activation Windows 10/11 pro Education",
+      "price": "2.05",
+      "available": true,
+      "availability": "Available",
       "category": "منتجات مايكروسوفت",
       "category_id": "306"
     },
     {
       "name": "تفعيل Windows 11/10 Home OEM",
-      "price": "1.64",
-      "available": false,
-      "availability": "Not Available",
+      "price": "2.05",
+      "available": true,
+      "availability": "Available",
       "category": "منتجات مايكروسوفت",
       "category_id": "306"
     },
