@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T20:03:58.441581+00:00",
+  "updated_at": "2027-01-01T07:22:15.780257+00:00",
   "count": 1014,
   "products": [
     {
@@ -589,8 +589,8 @@
     {
       "name": "Freefire code 221",
       "price": "1.95775",
-      "available": false,
-      "availability": "Not Available",
+      "available": true,
+      "availability": "Available",
       "category": "قسم شحن الالعاب",
       "category_id": "284"
     },
